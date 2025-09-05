@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MBS LLC — 30-Year Plan (Four Phases • One Vision)</title>
+  <meta name="description" content="Single-page app for MBS 30-Year Plan: 4 phases, checklists, milestones, progress tracking. Works offline; perfect for GitHub Pages."/>
+  <link rel="icon" href="assets/logo.svg" />
+  <style>
+    :root{--bg:#0f1115;--ink:#e9edf1;--muted:#a8b0bd;--brand:#6ae3ff;--accent:#7cf5c5;--danger:#ff7b7b;--focus:0 0 0 3px rgba(106,227,255,.25);--radius:14px}
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--ink);
+      background:radial-gradient(1200px 1200px at 100% -100%, rgba(122,243,197,.07), transparent 70%),
+                 radial-gradient(1200px 1200px at -50% 0%, rgba(106,227,255,.06), transparent 60%),#0f1115}
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(6px);
+      background:linear-gradient(180deg, rgba(15,17,21,.9), rgba(15,17,21,.55));
+      border-bottom:1px solid rgba(255,255,255,.06)}
+    .wrap{max-width:1080px;margin:0 auto;padding:18px 16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logoImg{width:36px;height:36px;border-radius:10px;object-fit:cover;box-shadow:0 6px 30px rgba(106,227,255,.35);
+      background:linear-gradient(135deg, var(--brand), var(--accent));display:block}
+    .title h1{margin:0;font-size:18px;letter-spacing:.5px}.title small{display:block;color:var(--muted);margin-top:2px}
+    .top-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{appearance:none;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      color:var(--ink);padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer;transition:.2s ease}
+    .btn:hover{border-color:rgba(255,255,255,.2);transform:translateY(-1px)} .btn:focus{outline:none;box-shadow:var(--focus)}
+    .btn.danger{border-color:rgba(255,123,123,.4);color:#ffdede}
+    .grid{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+    section.panel{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);
+      border-radius:var(--radius);padding:16px}
+    .progress{display:flex;align-items:center;gap:12px;margin-top:10px}
+    .bar{flex:1;height:10px;background:#0a0d10;border-radius:999px;border:1px solid rgba(255,255,255,.12);overflow:hidden}
+    .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .25s ease}
+    .pct{min-width:56px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+    .muted{color:var(--muted)}
+    .phase{position:relative;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+    .phase h2{margin:0 0 4px 0;font-size:18px}.phase small{color:var(--muted)}
+    .lock-overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg, rgba(21,24,33,.85), rgba(21,24,33,.75));
+      border-radius:inherit;border:1px dashed rgba(255,255,255,.15);text-align:center;padding:24px}
+    .tasks{display:grid;gap:8px;margin-top:6px}.task{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);padding:10px;border-radius:12px}
+    .task input[type=checkbox]{width:18px;height:18px}.task .txt{flex:1}
+    .task .badge{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
+      color:#0a0d10;background:linear-gradient(180deg,var(--brand),var(--accent));font-weight:800;letter-spacing:.3px}
+    .task .del{border:none;background:transparent;color:#ffb0b0;font-weight:800;font-size:18px;cursor:pointer}
+    .add-row{display:flex;gap:8px;margin-top:8px}.add-row input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.20);
+      background:#0a0d10;color:var(--ink)} .add-row button{white-space:nowrap}
+    footer{margin:30px 0 60px;text-align:center;color:var(--muted)}
+    .kpis{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:900px){.kpis{grid-template-columns:1fr 1fr 1fr}}
+    .kpi{padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      display:flex;flex-direction:column;gap:6px}
+    .kpi b{font-size:28px;letter-spacing:.5px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;gap:14px;align-items:center">
+      <div class="brand" aria-label="Brand">
+        <img src="assets/logo.svg" alt="MBS logo" class="logoImg" />
+        <div class="title">
+          <h1>MBS LLC</h1>
+          <small>30-Year Plan — Four Phases • One Vision.</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnExport" title="Download your data as JSON">Export</button>
+        <label class="btn" for="fileImport" title="Import a previously exported JSON">Import</label>
+        <input id="fileImport" type="file" accept="application/json" class="sr-only" />
+        <button class="btn" id="btnPrint" title="Printer friendly">Print</button>
+        <button class="btn danger" id="btnReset" title="Erase local progress">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="app" aria-live="polite">
+    <section class="panel">
+      <h2 style="margin:0">Overall Progress</h2>
+      <div class="progress" aria-label="Overall completion">
+        <div class="bar" aria-hidden="true"><i id="overallBar"></i></div>
+        <div class="pct" id="overallPct">0%</div>
+      </div>
+      <p class="muted" style="margin-top:10px">Check off tasks as you complete them. Milestones (starred) are required to unlock the next phase.</p>
+    </section>
+
+    <div class="kpis" style="margin-top:16px">
+      <div class="kpi"><small class="muted">Milestones completed</small><b id="kpiMilestones">0/0</b></div>
+      <div class="kpi"><small class="muted">Total tasks done</small><b id="kpiTasks">0/0</b></div>
+      <div class="kpi"><small class="muted">Phases unlocked</small><b id="kpiPhases">1/4</b></div>
+    </div>
+
+    <div class="grid" id="phases" style="margin-top:16px"></div>
+  </main>
+
+  <footer>mbs-30-year-plan v1.0 • Local-only, no tracking • Works great on GitHub Pages.</footer>
+
+<script>
+const KEY = "mbs30_v1";
+const DEFAULT_MODEL = {
+  phases:[
+    {id:1,name:"Phase 1 · Foundation (Years 0-3)",caption:"Lock in brand, pricing, booking flow, and initial reputation.",tasks:[
+      {id:"p1_m1",txt:"Register/verify MBS HANDY SERVICES LLC + DBAs",done:false,milestone:true},
+      {id:"p1_m2",txt:"Standardize service menu & pricing (TV mounts, dresser assembly, Full Service & Repairs)",done:false,milestone:true},
+      {id:"p1_m3",txt:"Booking flow live with 20% non-refundable deposit + confirmation templates",done:false,milestone:true},
+      {id:"p1_m4",txt:"Complete 25 paid jobs with 5-star reviews and photos",done:false,milestone:true},
+      {id:"p1_m5",txt:"Weekly ops cadence: wrap-up & team availability updates",done:false,milestone:true},
+      {id:"p1_o1",txt:"Launch simple landing page & local preview workflow",done:false,milestone:false},
+      {id:"p1_o2",txt:"Starter dashboard for jobs and finance",done:false,milestone:false},
+      {id:"p1_o3",txt:"3-month operating emergency fund",done:false,milestone:false},
+      {id:"p1_o4",txt:"Secure 3 local brand/retail partners",done:false,milestone:false},
+      {id:"p1_o5",txt:"Set up social profiles & collect 25 public reviews",done:false,milestone:false}] ,unlocked:true},
+    {id:2,name:"Phase 2 · Systems & Team (Years 4-10)",caption:"Systemize operations, build a reliable team, and formalize partnerships.",tasks:[
+      {id:"p2_m1",txt:"Hire & onboard 2+ techs with SOPs + QA checklist",done:false,milestone:true},
+      {id:"p2_m2",txt:"CRM + quotes/invoices/deposits automation live",done:false,milestone:true},
+      {id:"p2_m3",txt:"B2B partnerships (furniture brands, property managers)",done:false,milestone:true},
+      {id:"p2_m4",txt:"Hit $250k annual revenue at 20%+ margin",done:false,milestone:true},
+      {id:"p2_m5",txt:"Plan multi-region coverage & routing",done:false,milestone:true},
+      {id:"p2_o1",txt:"Team availability board + shift planning",done:false,milestone:false},
+      {id:"p2_o2",txt:"Ops dashboard (jobs, AOV, margins) live",done:false,milestone:false},
+      {id:"p2_o3",txt:"Referral program & retention cadence",done:false,milestone:false},
+      {id:"p2_o4",txt:"30-day content calendar (MBS 2 SUCCESS)",done:false,milestone:false},
+      {id:"p2_o5",txt:"Insurance, compliance & safety training",done:false,milestone:false} ] ,unlocked:false},
+    {id:3,name:"Phase 3 · Scale & Assets (Years 11-20)",caption:"Launch new verticals and build long-term assets and audience.",tasks:[
+      {id:"p3_m1",txt:"Launch MBS Real Estate services (prep/turnover)",done:false,milestone:true},
+      {id:"p3_m2",txt:"Pilot MBS Kitchen line (packaging & first sales)",done:false,milestone:true},
+      {id:"p3_m3",txt:"MBS Community monthly program live",done:false,milestone:true},
+      {id:"p3_m4",txt:"Grow audience to 50k across platforms",done:false,milestone:true},
+      {id:"p3_m5",txt:"Invest profits into passive-income assets (target $/yr)",done:false,milestone:true},
+      {id:"p3_o1",txt:"Affiliate travel program live (Marriott Bonvoy tie-ins)",done:false,milestone:false},
+      {id:"p3_o2",txt:"Training academy for techs",done:false,milestone:false},
+      {id:"p3_o3",txt:"Expand to 3 operating regions",done:false,milestone:false},
+      {id:"p3_o4",txt:"Internal dashboards: forecasting & capacity",done:false,milestone:false},
+      {id:"p3_o5",txt:"Sponsorship & brand collaborations",done:false,milestone:false} ] ,unlocked:false},
+    {id:4,name:"Phase 4 · Legacy & Freedom (Years 21-30)",caption:"Build leadership leverage and long-term impact.",tasks:[
+      {id:"p4_m1",txt:"Executive team runs day-to-day with KPIs",done:false,milestone:true},
+      {id:"p4_m2",txt:"Passive-income covers personal expenses 2×",done:false,milestone:true},
+      {id:"p4_m3",txt:"Franchise/licensing or exit plan documented",done:false,milestone:true},
+      {id:"p4_m4",txt:"Philanthropy/community fund active",done:false,milestone:true},
+      {id:"p4_m5",txt:"2–4 travel ambassador campaigns annually",done:false,milestone:true},
+      {id:"p4_o1",txt:"Publish the MBS Playbook",done:false,milestone:false},
+      {id:"p4_o2",txt:"Media kit for high-end partnerships",done:false,milestone:false},
+      {id:"p4_o3",txt:"Succession & governance plan",done:false,milestone:false},
+      {id:"p4_o4",txt:"Mentorship & community scholarship",done:false,milestone:false},
+      {id:"p4_o5",txt:"Brand IP audit & protection",done:false,milestone:false} ] ,unlocked:false}
+  ]
+};
+
+function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw) return DEFAULT_MODEL;const parsed=JSON.parse(raw);return Object.assign({},DEFAULT_MODEL,parsed)}catch(e){return DEFAULT_MODEL}}
+function saveState(){localStorage.setItem(KEY, JSON.stringify(state))}
+function uid(){return 'c'+Math.random().toString(36).slice(2,9)}
+let state = loadState();
+
+const elPhases=document.getElementById('phases'), elOverallBar=document.getElementById('overallBar'),
+elOverallPct=document.getElementById('overallPct'), elKpiMilestones=document.getElementById('kpiMilestones'),
+elKpiTasks=document.getElementById('kpiTasks'), elKpiPhases=document.getElementById('kpiPhases');
+
+function compute(){
+  let totalTasks=0, doneTasks=0, totalMilestones=0, doneMilestones=0, unlocked=0;
+  state.phases.forEach((p,i)=>{
+    const tAll=p.tasks.length, tDone=p.tasks.filter(t=>t.done).length,
+          mAll=p.tasks.filter(t=>t.milestone).length, mDone=p.tasks.filter(t=>t.milestone && t.done).length;
+    totalTasks+=tAll; doneTasks+=tDone; totalMilestones+=mAll; doneMilestones+=mDone;
+    if(i===0){p.unlocked=true; unlocked+=1}else{const prev=state.phases[i-1];
+      const prevMAll=prev.tasks.filter(t=>t.milestone).length, prevMDone=prev.tasks.filter(t=>t.milestone && t.done).length;
+      p.unlocked=prevMDone>=prevMAll; if(p.unlocked) unlocked+=1}
+    p._tAll=tAll; p._tDone=tDone; p._mAll=mAll; p._mDone=mDone;
+  });
+  const overall = totalTasks===0 ? 0 : Math.round((doneTasks/totalTasks)*100);
+  elOverallBar.style.width = overall + '%'; elOverallPct.textContent = overall + '%';
+  elKpiMilestones.textContent = doneMilestones + '/' + totalMilestones;
+  elKpiTasks.textContent = doneTasks + '/' + totalTasks;
+  elKpiPhases.textContent = unlocked + '/' + state.phases.length;
+}
+function render(){
+  elPhases.innerHTML='';
+  state.phases.forEach(p=>{
+    const card=document.createElement('section'); card.className='phase';
+    const h=document.createElement('div'); h.innerHTML=`<h2>${p.name}</h2><small class="muted">${p.caption}</small>`; card.appendChild(h);
+    const prog=document.createElement('div'); prog.className='progress';
+    const bar=document.createElement('div'); bar.className='bar'; const fill=document.createElement('i');
+    fill.style.width=(p._tAll? Math.round((p._tDone/p._tAll)*100):0) + '%'; bar.appendChild(fill);
+    const pct=document.createElement('div'); pct.className='pct'; pct.textContent=(p._tAll? Math.round((p._tDone/p._tAll)*100):0) + '%';
+    prog.appendChild(bar); prog.appendChild(pct); card.appendChild(prog);
+    const list=document.createElement('div'); list.className='tasks'; p.tasks.forEach(t=>list.appendChild(renderTask(p.id,t))); card.appendChild(list);
+    const row=document.createElement('div'); row.className='add-row';
+    const input=document.createElement('input'); input.placeholder='Add a custom task for this phase';
+    const addBtn=document.createElement('button'); addBtn.className='btn'; addBtn.textContent='Add';
+    addBtn.addEventListener('click',()=>{const txt=input.value.trim(); if(!txt) return;
+      const t={id:uid(),txt,done:false,milestone:false}; const ph=state.phases.find(pp=>pp.id===p.id);
+      ph.tasks.push(t); input.value=''; saveState(); compute(); render();});
+    row.appendChild(input); row.appendChild(addBtn); card.appendChild(row);
+    if(!p.unlocked){const overlay=document.createElement('div'); overlay.className='lock-overlay';
+      overlay.innerHTML='<div><div class="emoji">🔒</div><h3 style="margin:.4rem 0">Locked</h3><p class="muted" style="margin:0">Complete all <b>milestones</b> in the previous phase to unlock.</p></div>';
+      card.appendChild(overlay);}
+    elPhases.appendChild(card);
+  });
+}
+function renderTask(phaseId,t){
+  const row=document.createElement('div'); row.className='task';
+  const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!t.done;
+  cb.addEventListener('change',()=>{const phase=state.phases.find(p=>p.id===phaseId); const task=phase.tasks.find(x=>x.id===t.id);
+    task.done=!!cb.checked; saveState(); compute(); render();});
+  const txt=document.createElement('div'); txt.className='txt'; txt.textContent=t.txt; row.appendChild(cb); row.appendChild(txt);
+  if(t.milestone){const b=document.createElement('span'); b.className='badge'; b.textContent='MILESTONE ★'; row.appendChild(b);}
+  const del=document.createElement('button'); del.className='del'; del.title='Delete task'; del.textContent='×';
+  del.addEventListener('click',()=>{if(!confirm('Delete this task? This cannot be undone.')) return;
+    const phase=state.phases.find(p=>p.id===0+phaseId); const idx=phase.tasks.findIndex(x=>x.id===t.id);
+    phase.tasks.splice(idx,1); saveState(); compute(); render();});
+  row.appendChild(del); return row;
+}
+document.getElementById('btnExport').addEventListener('click',()=>{
+  const data=JSON.stringify(state,null,2); const blob=new Blob([data],{type:'application/json'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='mbs-30-year-plan-data.json';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+document.getElementById('fileImport').addEventListener('change',(e)=>{
+  const file=e.target.files[0]; if(!file) return; const reader=new FileReader();
+  reader.onload=()=>{try{const parsed=JSON.parse(reader.result); if(!parsed||!parsed.phases) throw new Error('Invalid file');
+    state=parsed; saveState(); compute(); render(); alert('Imported successfully.')}catch(err){alert('Import failed.')}};
+  reader.readAsText(file);
+});
+document.getElementById('btnPrint').addEventListener('click',()=>{window.print()});
+document.getElementById('btnReset').addEventListener('click',()=>{
+  if(!confirm('Reset everything? This removes all local progress and custom tasks.')) return;
+  state = JSON.parse(JSON.stringify(DEFAULT_MODEL)); saveState(); compute(); render();
+});
+compute(); render();
+</script>
+</body>
+</html>
